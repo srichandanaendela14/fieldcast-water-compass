@@ -10,33 +10,54 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as ApiPublicJobsCheckWeatherAlertsRouteImport } from './routes/api/public/jobs/check-weather-alerts'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicJobsCheckWeatherAlertsRoute =
+  ApiPublicJobsCheckWeatherAlertsRouteImport.update({
+    id: '/api/public/jobs/check-weather-alerts',
+    path: '/api/public/jobs/check-weather-alerts',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/api/public/jobs/check-weather-alerts': typeof ApiPublicJobsCheckWeatherAlertsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/api/public/jobs/check-weather-alerts': typeof ApiPublicJobsCheckWeatherAlertsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/api/public/jobs/check-weather-alerts': typeof ApiPublicJobsCheckWeatherAlertsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/dashboard' | '/api/public/jobs/check-weather-alerts'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/dashboard' | '/api/public/jobs/check-weather-alerts'
+  id: '__root__' | '/' | '/dashboard' | '/api/public/jobs/check-weather-alerts'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DashboardRoute: typeof DashboardRoute
+  ApiPublicJobsCheckWeatherAlertsRoute: typeof ApiPublicJobsCheckWeatherAlertsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +69,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/jobs/check-weather-alerts': {
+      id: '/api/public/jobs/check-weather-alerts'
+      path: '/api/public/jobs/check-weather-alerts'
+      fullPath: '/api/public/jobs/check-weather-alerts'
+      preLoaderRoute: typeof ApiPublicJobsCheckWeatherAlertsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DashboardRoute: DashboardRoute,
+  ApiPublicJobsCheckWeatherAlertsRoute: ApiPublicJobsCheckWeatherAlertsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
