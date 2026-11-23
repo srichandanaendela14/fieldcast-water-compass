@@ -8,3 +8,4 @@
 - [ ] Phone alerts: installable app, push worker, subscribe, test push, hourly check job
 - [ ] Flask + SQLite copy in flask-backend/ (user asked)
 - [ ] README install instructions
+- [ ] Finish whole project end to end (user asked "continue completely")

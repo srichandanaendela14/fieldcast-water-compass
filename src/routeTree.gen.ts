@@ -10,15 +10,22 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AlertsRouteImport } from './routes/alerts'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DroughtRouteImport } from './routes/drought'
 import { Route as IrrigationRouteImport } from './routes/irrigation'
+import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as RainfallRouteImport } from './routes/rainfall'
 import { Route as ApiPublicJobsCheckWeatherAlertsRouteImport } from './routes/api/public/jobs/check-weather-alerts'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlertsRoute = AlertsRouteImport.update({
+  id: '/alerts',
+  path: '/alerts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
@@ -36,6 +43,11 @@ const IrrigationRoute = IrrigationRouteImport.update({
   path: '/irrigation',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RainfallRoute = RainfallRouteImport.update({
   id: '/rainfall',
   path: '/rainfall',
@@ -50,26 +62,32 @@ const ApiPublicJobsCheckWeatherAlertsRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/alerts': typeof AlertsRoute
   '/dashboard': typeof DashboardRoute
   '/drought': typeof DroughtRoute
   '/irrigation': typeof IrrigationRoute
+  '/profile': typeof ProfileRoute
   '/rainfall': typeof RainfallRoute
   '/api/public/jobs/check-weather-alerts': typeof ApiPublicJobsCheckWeatherAlertsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/alerts': typeof AlertsRoute
   '/dashboard': typeof DashboardRoute
   '/drought': typeof DroughtRoute
   '/irrigation': typeof IrrigationRoute
+  '/profile': typeof ProfileRoute
   '/rainfall': typeof RainfallRoute
   '/api/public/jobs/check-weather-alerts': typeof ApiPublicJobsCheckWeatherAlertsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/alerts': typeof AlertsRoute
   '/dashboard': typeof DashboardRoute
   '/drought': typeof DroughtRoute
   '/irrigation': typeof IrrigationRoute
+  '/profile': typeof ProfileRoute
   '/rainfall': typeof RainfallRoute
   '/api/public/jobs/check-weather-alerts': typeof ApiPublicJobsCheckWeatherAlertsRoute
 }
@@ -77,34 +95,42 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/alerts'
     | '/dashboard'
     | '/drought'
     | '/irrigation'
+    | '/profile'
     | '/rainfall'
     | '/api/public/jobs/check-weather-alerts'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/alerts'
     | '/dashboard'
     | '/drought'
     | '/irrigation'
+    | '/profile'
     | '/rainfall'
     | '/api/public/jobs/check-weather-alerts'
   id:
     | '__root__'
     | '/'
+    | '/alerts'
     | '/dashboard'
     | '/drought'
     | '/irrigation'
+    | '/profile'
     | '/rainfall'
     | '/api/public/jobs/check-weather-alerts'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AlertsRoute: typeof AlertsRoute
   DashboardRoute: typeof DashboardRoute
   DroughtRoute: typeof DroughtRoute
   IrrigationRoute: typeof IrrigationRoute
+  ProfileRoute: typeof ProfileRoute
   RainfallRoute: typeof RainfallRoute
   ApiPublicJobsCheckWeatherAlertsRoute: typeof ApiPublicJobsCheckWeatherAlertsRoute
 }
@@ -116,6 +142,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/alerts': {
+      id: '/alerts'
+      path: '/alerts'
+      fullPath: '/alerts'
+      preLoaderRoute: typeof AlertsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard': {
@@ -139,6 +172,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IrrigationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/rainfall': {
       id: '/rainfall'
       path: '/rainfall'
@@ -158,9 +198,11 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AlertsRoute: AlertsRoute,
   DashboardRoute: DashboardRoute,
   DroughtRoute: DroughtRoute,
   IrrigationRoute: IrrigationRoute,
+  ProfileRoute: ProfileRoute,
   RainfallRoute: RainfallRoute,
   ApiPublicJobsCheckWeatherAlertsRoute: ApiPublicJobsCheckWeatherAlertsRoute,
 }
