@@ -49,18 +49,22 @@ function Alerts() {
 
   const history = useQuery({
     queryKey: ["alert-history", deviceId],
-    queryFn: () => getAlertHistory({ data: { deviceId: deviceId! } }),
+    queryFn: () => {
+      if (!deviceId) return Promise.resolve([]);
+      return getAlertHistory({ data: { deviceId } });
+    },
     enabled: !!deviceId,
     refetchInterval: 60_000,
   });
 
   const enable = useMutation({
     mutationFn: async () => {
+      if (!deviceId) throw new Error("Your device is still loading. Please try again.");
       const { publicKey } = await getPushPublicKey();
       const sub = await subscribeDevice(publicKey);
       await savePushSubscription({
         data: {
-          deviceId: deviceId!,
+          deviceId,
           ...subscriptionKeys(sub),
           latitude: farm.latitude,
           longitude: farm.longitude,
@@ -85,9 +89,10 @@ function Alerts() {
 
   const disable = useMutation({
     mutationFn: async () => {
+      if (!deviceId) throw new Error("Your device is still loading. Please try again.");
       const sub = await getExistingSubscription();
       if (sub) {
-        await removePushSubscription({ data: { deviceId: deviceId!, endpoint: sub.endpoint } });
+        await removePushSubscription({ data: { deviceId, endpoint: sub.endpoint } });
         await sub.unsubscribe();
       }
     },
@@ -95,10 +100,14 @@ function Alerts() {
       setEndpoint(null);
       toast.success("Alerts turned off");
     },
+    onError: () => toast.error("Could not turn off alerts. Please try again."),
   });
 
   const test = useMutation({
-    mutationFn: () => sendTestPush({ data: { deviceId: deviceId! } }),
+    mutationFn: () => {
+      if (!deviceId) throw new Error("Your device is still loading. Please try again.");
+      return sendTestPush({ data: { deviceId } });
+    },
     onSuccess: (r) => {
       if (r.sent > 0) toast.success("Test notification sent — check your phone");
       else toast.error("No notification could be sent. Turn alerts off and on again.");
@@ -217,6 +226,8 @@ function Alerts() {
             <h2 className="text-xl font-bold text-foreground">Sent to this device</h2>
             {history.isLoading ? (
               <p className="mt-2 text-sm text-muted-foreground">Loading…</p>
+            ) : history.isError ? (
+              <p className="mt-2 text-sm text-destructive">Could not load alert history. Please refresh and try again.</p>
             ) : !history.data?.length ? (
               <p className="mt-2 text-sm text-muted-foreground">No alerts sent yet.</p>
             ) : (

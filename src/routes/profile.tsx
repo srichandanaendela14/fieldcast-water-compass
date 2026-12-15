@@ -113,10 +113,11 @@ function Profile() {
   }
 
   const save = useMutation({
-    mutationFn: () =>
-      saveFarmProfile({
+    mutationFn: () => {
+      if (!deviceId) throw new Error("Your device is still loading. Please try again.");
+      return saveFarmProfile({
         data: {
-          deviceId: deviceId!,
+          deviceId,
           name,
           phone,
           locationName: locationName || "My farm",
@@ -127,7 +128,8 @@ function Profile() {
           farmSizeAcres: Number(size),
           soilMoisture: moisture === "" ? null : Number(moisture),
         },
-      }),
+      });
+    },
     onSuccess: (p) => {
       qc.setQueryData(["profile", deviceId], p);
       toast.success("Farm profile saved");
@@ -153,8 +155,9 @@ function Profile() {
         className="grid gap-6 lg:grid-cols-2"
         onSubmit={(e) => {
           e.preventDefault();
-          if (errors.length) {
-            toast.error(errors[0]!);
+          const firstError = errors[0];
+          if (firstError) {
+            toast.error(firstError);
             return;
           }
           save.mutate();
@@ -206,10 +209,10 @@ function Profile() {
             <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border">
               {places.map((p) => (
                 <li key={p.id}>
-                  <button type="button" onClick={() => pick(p)} className="w-full px-3 py-2.5 text-left text-sm hover:bg-secondary">
+                  <Button type="button" variant="ghost" onClick={() => pick(p)} className="h-auto w-full flex-wrap justify-start whitespace-normal px-3 py-2.5 text-left text-sm">
                     <span className="font-semibold text-foreground">{p.name}</span>
                     <span className="text-muted-foreground"> · {[p.admin1, p.country].filter(Boolean).join(", ")}</span>
-                  </button>
+                  </Button>
                 </li>
               ))}
             </ul>

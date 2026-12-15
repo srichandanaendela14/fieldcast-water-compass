@@ -1,0 +1,29 @@
+@import "tailwindcss";
+@theme {
+  --color-background: oklch(0.99 0.006 140);
+  --color-foreground: oklch(0.24 0.04 155);
+  --color-card: oklch(1 0 0);
+  --color-primary: oklch(0.45 0.11 152);
+  --color-primary-foreground: oklch(0.99 0.01 140);
+  --color-secondary: oklch(0.955 0.03 140);
+  --color-muted-foreground: oklch(0.5 0.03 155);
+  --color-border: oklch(0.91 0.02 140);
+  --color-rain: oklch(0.56 0.13 240);
+  --color-rain-soft: oklch(0.95 0.03 235);
+  --color-warning: oklch(0.96 0.05 85);
+  --color-danger: oklch(0.55 0.21 27);
+  --color-hero-shade: oklch(0.2 0.05 155 / 0.7);
+  --font-sans: 'Figtree', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+}
+@layer base {
+  body { margin: 0; background: var(--color-background); color: var(--color-foreground); font-family: var(--font-sans); }
+  h1, h2, h3 { font-family: var(--font-display); }
+  h1 { font-size: 2rem; font-weight: 800; }
+  h2 { font-size: 1.25rem; font-weight: 700; }
+  input, select { width: 100%; margin-top: 0.35rem; border: 1px solid var(--color-border); border-radius: 0.5rem; padding: 0.7rem; background: var(--color-card); }
+  label { display: block; font-size: 0.875rem; font-weight: 600; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
+  p { overflow-wrap: anywhere; }
+}

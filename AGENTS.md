@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+
+- Keep the live app on TanStack Start with Lovable Cloud; the separate `flask-backend/` copy runs locally with SQLite because Python cannot run in the hosted app.
+- Keep farm decision rules pure and covered by concrete tests in both copies so recommendations remain explainable and consistent.
+- Use manifest-only installability and a dedicated push worker, without app-shell caching, to keep previews and returning visitors current.
+- The Flask copy serves a separately bundled React/Tailwind frontend with TanStack Router; rebuild its frontend after changing its source.
