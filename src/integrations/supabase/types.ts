@@ -26,6 +26,7 @@ export type Database = {
           message: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           alert_type: string
           created_at?: string
@@ -66,6 +67,7 @@ export type Database = {
           soil_type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           crop_type?: string
@@ -111,6 +113,7 @@ export type Database = {
           longitude: number
           p256dh: string
         }
+        ComputedFields: never
         Insert: {
           auth: string
           created_at?: string
